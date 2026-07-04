@@ -1,0 +1,2374 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dawit Mekonnen | KeFit Personal Training</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Custom Styles for smooth transitions */
+      .faq-content {
+        transition:
+          max-height 0.3s ease-in-out,
+          border-color 0.3s ease-in-out;
+        max-height: 0;
+        overflow: hidden;
+      }
+      .faq-content.open {
+        max-height: 250px; /* Arbitrary large height to allow transition */
+        border-top-width: 1px;
+        border-color: rgba(39, 39, 42, 0.6); /* zinc-800/60 */
+      }
+      .faq-icon {
+        transition:
+          transform 0.3s ease-in-out,
+          color 0.3s ease-in-out;
+      }
+      .faq-icon.open {
+        transform: rotate(180deg);
+        color: #f59e0b; /* amber-500 */
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen bg-zinc-950 text-zinc-50 font-sans selection:bg-amber-500 selection:text-zinc-900 overflow-x-hidden"
+  >
+    <!-- Navigation Bar -->
+    <nav
+      id="navbar"
+      class="fixed w-full z-50 transition-all duration-300 bg-transparent py-6"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between items-center"
+      >
+        <!-- Logo -->
+        <div
+          class="flex items-center gap-2.5 cursor-pointer group"
+          onclick="scrollToSection('home')"
+        >
+          <div
+            class="bg-amber-500 text-zinc-950 p-2 rounded-xl group-hover:scale-110 transition-transform duration-300"
+          >
+            <svg
+              class="w-6 h-6 stroke-[2.5]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M14.4 14.4 9.6 9.6" />
+              <path
+                d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"
+              />
+              <path d="m21.5 21.5-1.4-1.4" />
+              <path d="M3.9 3.9 2.5 2.5" />
+              <path
+                d="M6.404 2.515a2 2 0 0 0-2.829 2.828l1.768 1.768a2 2 0 0 0 2.829 2.829L1.808 16.303a2 2 0 0 0-2.829-2.829l1.768-1.768a2 2 0 0 0-2.828-2.829z"
+              />
+            </svg>
+          </div>
+          <span
+            class="text-2xl font-black tracking-tighter text-white uppercase flex flex-col leading-none"
+          >
+            DAWIT
+            <span
+              class="text-amber-500 text-xs font-bold tracking-widest mt-0.5"
+              >ከFIT TRAINING</span
+            >
+          </span>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div
+          class="hidden lg:flex items-center gap-10 font-semibold text-sm tracking-wider uppercase text-zinc-300"
+        >
+          <button
+            onclick="scrollToSection('about')"
+            class="hover:text-amber-500 transition-colors py-2"
+          >
+            About
+          </button>
+          <button
+            onclick="scrollToSection('goals')"
+            class="hover:text-amber-500 transition-colors py-2"
+          >
+            Programs
+          </button>
+          <button
+            onclick="scrollToSection('process')"
+            class="hover:text-amber-500 transition-colors py-2"
+          >
+            Our Process
+          </button>
+          <button
+            onclick="scrollToSection('reviews')"
+            class="hover:text-amber-500 transition-colors py-2"
+          >
+            Reviews
+          </button>
+          <button
+            onclick="scrollToSection('faq')"
+            class="hover:text-amber-500 transition-colors py-2"
+          >
+            FAQ
+          </button>
+          <button
+            onclick="scrollToSection('contact')"
+            class="hover:text-amber-500 transition-colors py-2"
+          >
+            Location
+          </button>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-4">
+          <button
+            onclick="openModal('weight-loss')"
+            class="bg-amber-500 hover:bg-amber-400 text-zinc-950 px-7 py-3 rounded-full font-extrabold tracking-wide text-sm transition-all hover:shadow-lg hover:shadow-amber-500/25 active:scale-95 flex items-center gap-2"
+          >
+            <svg
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"
+              />
+            </svg>
+            Claim Consultation
+          </button>
+        </div>
+
+        <!-- Mobile Hamburguer Toggle Button -->
+        <button
+          onclick="openMobileMenu()"
+          class="lg:hidden w-12 h-12 flex items-center justify-center rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-100 hover:border-amber-500 active:scale-95 transition-all"
+          aria-label="Open navigation menu"
+        >
+          <svg
+            class="w-6 h-6"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="4" x2="20" y1="12" y2="12" />
+            <line x1="4" x2="20" y1="6" y2="6" />
+            <line x1="4" x2="20" y1="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Drawer Navigation -->
+    <div
+      id="mobile-drawer-container"
+      class="fixed inset-0 z-50 lg:hidden transition-all duration-500 opacity-0 pointer-events-none"
+    >
+      <!-- Backdrop overlay -->
+      <div
+        id="mobile-backdrop"
+        onclick="closeMobileMenu()"
+        class="absolute inset-0 bg-black/80 backdrop-blur-md transition-opacity duration-500"
+      ></div>
+
+      <!-- Sliding Menu Drawer -->
+      <div
+        id="mobile-drawer"
+        class="absolute top-0 right-0 h-full w-[85%] max-w-md bg-zinc-950 border-l border-zinc-800 p-8 flex flex-col justify-between shadow-2xl transition-transform duration-500 translate-x-full"
+      >
+        <div>
+          <div class="flex justify-between items-center mb-10">
+            <span
+              class="text-xl font-black tracking-tight text-white uppercase"
+            >
+              DAWIT <span class="text-amber-500">ከFIT</span>
+            </span>
+            <button
+              onclick="closeMobileMenu()"
+              class="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:border-amber-500 text-zinc-300"
+            >
+              <svg
+                class="w-5 h-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-5 text-xl font-bold tracking-wide">
+            <button
+              onclick="scrollToSection('about')"
+              class="text-left py-2 border-b border-zinc-900 hover:text-amber-500 transition-colors"
+            >
+              About Dawit
+            </button>
+            <button
+              onclick="scrollToSection('goals')"
+              class="text-left py-2 border-b border-zinc-900 hover:text-amber-500 transition-colors"
+            >
+              Training Programs
+            </button>
+            <button
+              onclick="scrollToSection('process')"
+              class="text-left py-2 border-b border-zinc-900 hover:text-amber-500 transition-colors"
+            >
+              Our Process
+            </button>
+            <button
+              onclick="scrollToSection('reviews')"
+              class="text-left py-2 border-b border-zinc-900 hover:text-amber-500 transition-colors"
+            >
+              Success Stories
+            </button>
+            <button
+              onclick="scrollToSection('faq')"
+              class="text-left py-2 border-b border-zinc-900 hover:text-amber-500 transition-colors"
+            >
+              Common Questions
+            </button>
+            <button
+              onclick="scrollToSection('contact')"
+              class="text-left py-2 border-b border-zinc-900 hover:text-amber-500 transition-colors"
+            >
+              Location Details
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-4 mt-8">
+          <button
+            onclick="
+              closeMobileMenu();
+              openModal('weight-loss');
+            "
+            class="bg-amber-500 text-zinc-950 py-4 rounded-xl font-bold text-center flex items-center justify-center gap-3 transition-transform active:scale-95"
+          >
+            <svg
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"
+              />
+            </svg>
+            Claim Consultation
+          </button>
+          <p class="text-zinc-500 text-xs text-center">
+            Haile Gebre Silase St, Addis Ababa
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section
+      id="home"
+      class="relative min-h-[95vh] flex items-center justify-center pt-28 pb-20 md:py-36 overflow-hidden"
+    >
+      <div
+        class="absolute top-1/4 left-1/4 w-[350px] h-[350px] bg-amber-500/10 rounded-full filter blur-[120px] pointer-events-none"
+      ></div>
+      <div
+        class="absolute bottom-1/4 right-1/4 w-[450px] h-[450px] bg-amber-500/5 rounded-full filter blur-[150px] pointer-events-none"
+      ></div>
+
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop"
+          alt="Elite coaching setup"
+          class="w-full h-full object-cover opacity-20"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/80 to-transparent"
+        ></div>
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/50 to-transparent"
+        ></div>
+      </div>
+
+      <div
+        class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full flex flex-col items-start"
+      >
+        <div
+          class="inline-flex items-center gap-2.5 bg-amber-500/10 border border-amber-500/30 backdrop-blur-md px-5 py-2.5 rounded-full mb-8"
+        >
+          <div class="flex gap-1 text-amber-500">
+            <svg
+              class="w-3.5 h-3.5"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+              />
+            </svg>
+            <svg
+              class="w-3.5 h-3.5"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+              />
+            </svg>
+            <svg
+              class="w-3.5 h-3.5"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+              />
+            </svg>
+            <svg
+              class="w-3.5 h-3.5"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+              />
+            </svg>
+            <svg
+              class="w-3.5 h-3.5"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+              />
+            </svg>
+          </div>
+          <span
+            class="text-xs md:text-sm font-bold tracking-wider uppercase text-amber-400"
+            >Addis Ababa's Premier 5.0 Rated Coach</span
+          >
+        </div>
+
+        <h1
+          class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[1.05] mb-8 max-w-5xl uppercase"
+        >
+          REBUILD YOUR <br />
+          <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600"
+            >PHYSIQUE</span
+          >
+        </h1>
+
+        <p
+          class="text-lg md:text-2xl text-zinc-300 max-w-3xl mb-12 leading-relaxed"
+        >
+          Professional 1-on-1 athletic coaching right here in Addis Ababa.
+          Experience tailored progress plans, biomechanical alignment, and elite
+          nutritional design built for real longevity.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-5 w-full sm:w-auto">
+          <button
+            onclick="openModal('weight-loss')"
+            class="bg-amber-500 hover:bg-amber-400 text-zinc-950 px-10 py-5 rounded-full font-black tracking-wide text-lg transition-all hover:scale-105 hover:shadow-2xl hover:shadow-amber-500/30 active:scale-95 flex items-center justify-center gap-3"
+          >
+            Claim Consultation
+            <svg
+              class="w-[22px] h-[22px] stroke-[2.5]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+          <button
+            onclick="scrollToSection('contact')"
+            class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-white px-10 py-5 rounded-full font-bold text-lg transition-all hover:border-zinc-700 flex items-center justify-center gap-3"
+          >
+            <svg
+              class="w-[22px] h-[22px] text-amber-500"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            Find Our Gym
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlight/Proof Banner -->
+    <div class="bg-zinc-900 border-y border-zinc-800 py-12 relative z-20">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+          <div
+            class="text-center lg:border-r lg:border-zinc-800 last:border-0 flex flex-col justify-center"
+          >
+            <span
+              class="text-4xl md:text-6xl font-black text-amber-500 tracking-tight"
+              >5.0</span
+            >
+            <span
+              class="text-xs md:text-sm font-bold uppercase tracking-widest text-zinc-400 mt-2"
+              >Google Map Rating</span
+            >
+          </div>
+          <div
+            class="text-center lg:border-r lg:border-zinc-800 last:border-0 flex flex-col justify-center"
+          >
+            <span
+              class="text-4xl md:text-6xl font-black text-white tracking-tight"
+              >41+</span
+            >
+            <span
+              class="text-xs md:text-sm font-bold uppercase tracking-widest text-zinc-400 mt-2"
+              >Verified 5-Star Reviews</span
+            >
+          </div>
+          <div
+            class="text-center lg:border-r lg:border-zinc-800 last:border-0 flex flex-col justify-center"
+          >
+            <span
+              class="text-4xl md:text-6xl font-black text-white tracking-tight"
+              >5+ Yrs</span
+            >
+            <span
+              class="text-xs md:text-sm font-bold uppercase tracking-widest text-zinc-400 mt-2"
+              >Coaching Experience</span
+            >
+          </div>
+          <div class="text-center flex flex-col justify-center">
+            <span
+              class="text-3xl md:text-5xl font-black text-amber-500 tracking-tight uppercase"
+              >ከfit</span
+            >
+            <span
+              class="text-xs md:text-sm font-bold uppercase tracking-widest text-zinc-400 mt-2"
+              >Addis Ababa, ET</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-28 md:py-36 bg-zinc-950 relative">
+      <div
+        class="max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-16 lg:gap-24 items-center"
+      >
+        <div class="relative">
+          <div
+            class="relative z-10 overflow-hidden rounded-3xl border border-zinc-800/80 shadow-2xl"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2070&auto=format&fit=crop"
+              alt="Personal training session"
+              class="w-full h-[550px] object-cover hover:scale-105 transition-transform duration-700"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent"
+            ></div>
+          </div>
+
+          <div
+            class="absolute -bottom-8 -right-4 md:right-8 bg-amber-500 text-zinc-950 p-8 rounded-3xl shadow-2xl z-20 max-w-sm border border-amber-400/20 hidden sm:block"
+          >
+            <svg
+              class="w-9 h-9 text-zinc-950 mb-3 opacity-60"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"
+              />
+              <path
+                d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"
+              />
+            </svg>
+            <p class="font-extrabold text-lg leading-snug">
+              "He knows a wide range of different exercises and is very good in
+              motivating and challenging his students."
+            </p>
+            <div
+              class="mt-4 flex items-center justify-between border-t border-zinc-950/20 pt-3"
+            >
+              <span class="font-bold text-sm uppercase tracking-wide"
+                >— E.O. (Verified Client)</span
+              >
+              <span
+                class="text-xs bg-zinc-950 text-amber-400 px-2 py-1 rounded font-bold"
+                >3 Years Ago</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-8">
+          <div class="space-y-3">
+            <span
+              class="text-amber-500 font-bold tracking-widest uppercase text-sm block"
+              >Meet Your Elite Coach</span
+            >
+            <h2
+              class="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-white uppercase leading-none"
+            >
+              Dawit Mekonnen
+            </h2>
+          </div>
+
+          <p class="text-zinc-300 text-lg md:text-xl leading-relaxed">
+            Dawit Mekonnen (the architect of
+            <span class="text-amber-500 font-bold">ከfit</span>) is an elite
+            biomechanical and strength coach in Addis Ababa. His absolute focus
+            is building optimal physique transformations without compromising
+            structural integrity.
+          </p>
+
+          <p class="text-zinc-400 text-base md:text-lg leading-relaxed">
+            Whether you are an executive with high stress levels, a busy
+            professional aiming to reclaim body definition, or a lifter aiming
+            to smash strength benchmarks—Dawit designs physical systems that
+            balance intensive training with custom macro tracking.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-6 pt-6">
+            <div
+              class="bg-zinc-900/50 border border-zinc-800 p-6 rounded-2xl flex gap-4 items-start"
+            >
+              <div
+                class="bg-amber-500/10 p-3 rounded-xl text-amber-500 shrink-0"
+              >
+                <svg
+                  class="w-6 h-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="8" r="6" />
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-black text-lg text-white">Experienced Hand</h4>
+                <p class="text-zinc-400 text-sm mt-1">
+                  Active for over 5+ years building customized muscle
+                  transformations.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="bg-zinc-900/50 border border-zinc-800 p-6 rounded-2xl flex gap-4 items-start"
+            >
+              <div
+                class="bg-amber-500/10 p-3 rounded-xl text-amber-500 shrink-0"
+              >
+                <svg
+                  class="w-6 h-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2-1 4-2 6-3.22a1 1 0 0 1 .95 0C13 3 15 4 17 5a1 1 0 0 1 1 1z"
+                  />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-black text-lg text-white">
+                  Posture Corrective
+                </h4>
+                <p class="text-zinc-400 text-sm mt-1">
+                  Every session aligns joint mechanics to eliminate physical
+                  aches.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Goal Selector Interactive Section -->
+    <section
+      id="goals"
+      class="py-28 md:py-36 bg-zinc-900/40 border-y border-zinc-900"
+    >
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <span
+            class="text-amber-500 font-bold tracking-widest uppercase text-sm block"
+            >Core Focus Tracks</span
+          >
+          <h2
+            class="text-4xl md:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight"
+          >
+            Choose Your Goal
+          </h2>
+          <p class="text-zinc-400 text-lg">
+            Click the tracks below to preview how Dawit designs pathways
+            specifically for your objective.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <button
+              id="goal-btn-weight-loss"
+              onclick="setActiveGoal('weight-loss')"
+              class="goal-btn p-6 rounded-2xl text-left border transition-all duration-300 flex items-center justify-between bg-amber-500 border-amber-500 text-zinc-950 shadow-xl shadow-amber-500/10"
+            >
+              <div class="flex items-center gap-4">
+                <svg
+                  class="goal-icon w-6 h-6 text-zinc-950"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <circle cx="12" cy="12" r="6" />
+                  <circle cx="12" cy="12" r="2" />
+                </svg>
+                <span class="font-bold text-lg md:text-xl"
+                  >Fat Loss & Definition</span
+                >
+              </div>
+              <svg
+                class="w-5 h-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+
+            <button
+              id="goal-btn-muscle-gain"
+              onclick="setActiveGoal('muscle-gain')"
+              class="goal-btn p-6 rounded-2xl text-left border transition-all duration-300 flex items-center justify-between bg-zinc-900 border-zinc-800 text-white hover:border-zinc-700"
+            >
+              <div class="flex items-center gap-4">
+                <svg
+                  class="goal-icon w-6 h-6 text-amber-500"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M14.4 14.4 9.6 9.6" />
+                  <path
+                    d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"
+                  />
+                  <path d="m21.5 21.5-1.4-1.4" />
+                  <path d="M3.9 3.9 2.5 2.5" />
+                  <path
+                    d="M6.404 2.515a2 2 0 0 0-2.829 2.828l1.768 1.768a2 2 0 0 0 2.829 2.829L1.808 16.303a2 2 0 0 0-2.829-2.829l1.768-1.768a2 2 0 0 0-2.828-2.829z"
+                  />
+                </svg>
+                <span class="font-bold text-lg md:text-xl"
+                  >Muscle & Strength Building</span
+                >
+              </div>
+              <svg
+                class="w-5 h-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+
+            <button
+              id="goal-btn-lifestyle"
+              onclick="setActiveGoal('lifestyle')"
+              class="goal-btn p-6 rounded-2xl text-left border transition-all duration-300 flex items-center justify-between bg-zinc-900 border-zinc-800 text-white hover:border-zinc-700"
+            >
+              <div class="flex items-center gap-4">
+                <svg
+                  class="goal-icon w-6 h-6 text-amber-500"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+                  />
+                </svg>
+                <span class="font-bold text-lg md:text-xl"
+                  >Functional Lifestyle Recovery</span
+                >
+              </div>
+              <svg
+                class="w-5 h-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+
+          <div
+            class="lg:col-span-7 bg-zinc-900 border border-zinc-800 p-8 md:p-12 rounded-3xl shadow-xl min-h-[380px] flex flex-col justify-between"
+          >
+            <div>
+              <div
+                class="inline-block bg-amber-500/10 border border-amber-500/30 text-amber-500 px-4 py-1.5 rounded-full font-bold text-xs uppercase tracking-widest mb-6"
+              >
+                Featured Track
+              </div>
+              <h3
+                id="goal-title"
+                class="text-3xl md:text-4xl font-black text-white uppercase mb-4"
+              >
+                Fat Loss & Conditioning
+              </h3>
+              <p
+                id="goal-desc"
+                class="text-zinc-300 text-base md:text-lg leading-relaxed mb-8"
+              >
+                Torch stubborn fat, build cardiovascular endurance, and sculpt
+                lean muscle definition with high-intensity metabolic coaching.
+              </p>
+
+              <h4
+                class="text-zinc-100 font-bold uppercase tracking-wider text-sm mb-4"
+              >
+                What's Included:
+              </h4>
+              <ul id="goal-features" class="space-y-3">
+                <li class="flex items-center gap-3 text-zinc-400">
+                  <div
+                    class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"
+                  ></div>
+                  <span class="text-sm md:text-base font-semibold"
+                    >Customized High-Intensity Interval Sessions</span
+                  >
+                </li>
+                <li class="flex items-center gap-3 text-zinc-400">
+                  <div
+                    class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"
+                  ></div>
+                  <span class="text-sm md:text-base font-semibold"
+                    >Daily Caloric & Meal Distribution Targets</span
+                  >
+                </li>
+                <li class="flex items-center gap-3 text-zinc-400">
+                  <div
+                    class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"
+                  ></div>
+                  <span class="text-sm md:text-base font-semibold"
+                    >Habit and Consistency Tracking Protocols</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div
+              class="pt-8 border-t border-zinc-800/80 mt-8 flex flex-col sm:flex-row items-center justify-between gap-6"
+            >
+              <span class="text-zinc-400 text-sm font-medium"
+                >Ready to discuss this option?</span
+              >
+              <button
+                id="goal-book-btn"
+                onclick="openModal('weight-loss')"
+                class="bg-amber-500 hover:bg-amber-400 text-zinc-950 px-6 py-3 rounded-full font-bold text-sm tracking-wide transition-all active:scale-95 flex items-center gap-2"
+              >
+                Book This Program
+                <svg
+                  class="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process / Roadmap Section -->
+    <section id="process" class="py-28 md:py-36 bg-zinc-950">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+        <div class="text-center max-w-3xl mx-auto mb-20 space-y-4">
+          <span
+            class="text-amber-500 font-bold tracking-widest uppercase text-sm block"
+            >Strategic Progress</span
+          >
+          <h2
+            class="text-4xl md:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight"
+          >
+            The Journey To Change
+          </h2>
+          <p class="text-zinc-400 text-lg">
+            Achieving permanent body transformations is built on structured
+            consistency. Here is our step-by-step framework.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 md:gap-12 relative">
+          <div
+            class="bg-zinc-900/30 border border-zinc-800 p-8 rounded-2xl relative"
+          >
+            <span
+              class="text-6xl font-black text-zinc-800 absolute top-4 right-6 pointer-events-none"
+              >01</span
+            >
+            <div
+              class="bg-amber-500/10 p-3 rounded-xl text-amber-500 inline-block mb-6"
+            >
+              <svg
+                class="w-7 h-7"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="6" />
+                <circle cx="12" cy="12" r="2" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white uppercase mb-3">
+              Discovery Consultation
+            </h3>
+            <p class="text-zinc-400 text-sm md:text-base leading-relaxed">
+              We deep dive into your physiological history, metabolic trends,
+              nutritional schedule, and clear physical benchmarks.
+            </p>
+          </div>
+
+          <div
+            class="bg-zinc-900/30 border border-zinc-800 p-8 rounded-2xl relative"
+          >
+            <span
+              class="text-6xl font-black text-zinc-800 absolute top-4 right-6 pointer-events-none"
+              >02</span
+            >
+            <div
+              class="bg-amber-500/10 p-3 rounded-xl text-amber-500 inline-block mb-6"
+            >
+              <svg
+                class="w-7 h-7"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white uppercase mb-3">
+              Custom Macro & Routine Map
+            </h3>
+            <p class="text-zinc-400 text-sm md:text-base leading-relaxed">
+              We construct a strict, highly tailored weight and strength regimen
+              coupled with precise caloric targets that mesh cleanly with your
+              lifestyle.
+            </p>
+          </div>
+
+          <div
+            class="bg-zinc-900/30 border border-zinc-800 p-8 rounded-2xl relative"
+          >
+            <span
+              class="text-6xl font-black text-zinc-800 absolute top-4 right-6 pointer-events-none"
+              >03</span
+            >
+            <div
+              class="bg-amber-500/10 p-3 rounded-xl text-amber-500 inline-block mb-6"
+            >
+              <svg
+                class="w-7 h-7"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="8" r="6" />
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white uppercase mb-3">
+              Bi-Weekly Body Auditing
+            </h3>
+            <p class="text-zinc-400 text-sm md:text-base leading-relaxed">
+              We measure strength changes, lean mass increments, and body fat
+              percentages to continuously tune dietary thresholds and workout
+              loads.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section
+      id="reviews"
+      class="py-28 md:py-36 bg-zinc-900/40 border-t border-zinc-900"
+    >
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+        <div class="text-center max-w-3xl mx-auto mb-20 space-y-4">
+          <span
+            class="text-amber-500 font-bold tracking-widest uppercase text-sm block"
+            >Client Proof</span
+          >
+          <h2
+            class="text-4xl md:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight"
+          >
+            Verified Results
+          </h2>
+          <p class="text-zinc-400 text-lg">
+            Read the authentic experiences of clients who have committed to
+            Dawit's programs in Addis Ababa.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Review 1 -->
+          <div
+            class="bg-zinc-950 border border-zinc-900/80 p-8 rounded-2xl shadow-xl flex flex-col justify-between hover:border-amber-500/30 transition-all duration-300"
+          >
+            <div>
+              <div class="flex gap-1 text-amber-500 mb-6">
+                <svg
+                  class="w-[18px] h-[18px]"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+                <svg
+                  class="w-[18px] h-[18px]"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+                <svg
+                  class="w-[18px] h-[18px]"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+                <svg
+                  class="w-[18px] h-[18px]"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+                <svg
+                  class="w-[18px] h-[18px]"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+              </div>
+              <p
+                class="text-zinc-300 italic leading-relaxed text-base md:text-lg mb-8"
+              >
+                "During my stay in Addis Ababa, I trained under the personal
+                coaching of Dawit. Believe it or not, I see a big change in my
+                body. As they say, the right coaching combined with proper
+                nutrition makes all the difference. I must say that I highly
+                recommend him."
+              </p>
+            </div>
+
+            <div
+              class="flex items-center gap-4 mt-auto border-t border-zinc-900 pt-5"
+            >
+              <div
+                class="w-12 h-12 bg-amber-500/10 border border-amber-500/20 rounded-full flex items-center justify-center text-amber-400 font-extrabold text-lg"
+              >
+                N
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-base">Naod Dessalgn</h4>
+                <div
+                  class="flex items-center gap-1.5 text-zinc-500 text-xs mt-0.5"
+                >
+                  <svg
+                    class="w-3 h-3"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  <span>5 months ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 2 -->
+          <div
+            class="bg-zinc-950 border border-zinc-900/80 p-8 rounded-2xl shadow-xl flex flex-col justify-between hover:border-amber-500/30 transition-all duration-300"
+          >
+            <div>
+              <div class="flex gap-1 text-amber-500 mb-6">
+                <svg
+                  class="w-[18px] h-[18px]"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+                <svg
+                  class="w-[18px] h-[18px]"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+                <svg
+                  class="w-[18px] h-[18px]"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+                <svg
+                  class="w-[18px] h-[18px]"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+                <svg
+                  class="w-[18px] h-[18px]"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+              </div>
+              <p
+                class="text-zinc-300 italic leading-relaxed text-base md:text-lg mb-8"
+              >
+                "Dawe is a great coach, he is very experienced, skilled, well
+                informed about everything in terms of body training, about all
+                kind of exercises. He knows a wide range of different exercises
+                and is very good in motivating and challenging his students. I
+                went far beyond my borders with his support."
+              </p>
+            </div>
+
+            <div
+              class="flex items-center gap-4 mt-auto border-t border-zinc-900 pt-5"
+            >
+              <div
+                class="w-12 h-12 bg-amber-500/10 border border-amber-500/20 rounded-full flex items-center justify-center text-amber-400 font-extrabold text-lg"
+              >
+                E
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-base">E. O.</h4>
+                <div
+                  class="flex items-center gap-1.5 text-zinc-500 text-xs mt-0.5"
+                >
+                  <svg
+                    class="w-3 h-3"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  <span>3 years ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 3 -->
+          <div
+            class="bg-zinc-950 border border-zinc-900/80 p-8 rounded-2xl shadow-xl flex flex-col justify-between hover:border-amber-500/30 transition-all duration-300"
+          >
+            <div>
+              <div class="flex gap-1 text-amber-500 mb-6">
+                <svg
+                  class="w-[18px] h-[18px]"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+                <svg
+                  class="w-[18px] h-[18px]"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+                <svg
+                  class="w-[18px] h-[18px]"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+                <svg
+                  class="w-[18px] h-[18px]"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+                <svg
+                  class="w-[18px] h-[18px]"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+              </div>
+              <p
+                class="text-zinc-300 italic leading-relaxed text-base md:text-lg mb-8"
+              >
+                "Dawit Mekonnen is an experienced & exceptional personal
+                trainer. Since the past five years, I've been training out with
+                him. Following his guidance and encouragement, I have witnessed
+                several rapid changes in my physique and health."
+              </p>
+            </div>
+
+            <div
+              class="flex items-center gap-4 mt-auto border-t border-zinc-900 pt-5"
+            >
+              <div
+                class="w-12 h-12 bg-amber-500/10 border border-amber-500/20 rounded-full flex items-center justify-center text-amber-400 font-extrabold text-lg"
+              >
+                Y
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-base">Yosef Negussie</h4>
+                <div
+                  class="flex items-center gap-1.5 text-zinc-500 text-xs mt-0.5"
+                >
+                  <svg
+                    class="w-3 h-3"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  <span>3 years ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-14 text-center">
+          <a
+            href="https://maps.google.com/?q=Haile+Gebre+Silase+St,+Addis+Ababa"
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-zinc-100 px-8 py-4 rounded-full font-extrabold text-sm uppercase tracking-wide transition-colors"
+          >
+            Explore all 41 reviews on Google Map
+            <svg
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive FAQ Section -->
+    <section id="faq" class="py-28 md:py-36 bg-zinc-950">
+      <div class="max-w-4xl mx-auto px-6 lg:px-12">
+        <div class="text-center mb-16 space-y-4">
+          <span
+            class="text-amber-500 font-bold tracking-widest uppercase text-sm block"
+            >Got Questions?</span
+          >
+          <h2
+            class="text-4xl md:text-5xl font-black text-white uppercase tracking-tight"
+          >
+            Frequently Answered
+          </h2>
+        </div>
+
+        <div class="space-y-4" id="faq-container">
+          <!-- FAQ 1 -->
+          <div
+            class="bg-zinc-900/50 border border-zinc-800/80 rounded-2xl overflow-hidden transition-all duration-300"
+          >
+            <button
+              class="faq-btn w-full p-6 text-left flex items-center justify-between gap-4"
+            >
+              <div class="flex items-center gap-3.5">
+                <svg
+                  class="w-5 h-5 text-amber-500 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <path d="M12 17h.01" />
+                </svg>
+                <span class="font-extrabold text-base md:text-lg text-white"
+                  >Where exactly is the gym located in Addis Ababa?</span
+                >
+              </div>
+              <svg
+                class="faq-icon w-5 h-5 text-zinc-500"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <p
+                class="p-6 text-zinc-400 text-sm md:text-base leading-relaxed bg-zinc-950/40"
+              >
+                Dawit trains on Haile Gebre Silase St in a premium facility
+                equipped for comprehensive physical strength and functional
+                performance workouts. Exact details are provided during your
+                initial strategy call.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div
+            class="bg-zinc-900/50 border border-zinc-800/80 rounded-2xl overflow-hidden transition-all duration-300"
+          >
+            <button
+              class="faq-btn w-full p-6 text-left flex items-center justify-between gap-4"
+            >
+              <div class="flex items-center gap-3.5">
+                <svg
+                  class="w-5 h-5 text-amber-500 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <path d="M12 17h.01" />
+                </svg>
+                <span class="font-extrabold text-base md:text-lg text-white"
+                  >What does the premium 1-on-1 coaching program include?</span
+                >
+              </div>
+              <svg
+                class="faq-icon w-5 h-5 text-zinc-500"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <p
+                class="p-6 text-zinc-400 text-sm md:text-base leading-relaxed bg-zinc-950/40"
+              >
+                Our complete coaching includes personalized, high-intensity
+                exercise programming, direct posture and form correction during
+                sessions, customized dietary macros, and continuous metric
+                evaluation to guarantee rapid body composition changes.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div
+            class="bg-zinc-900/50 border border-zinc-800/80 rounded-2xl overflow-hidden transition-all duration-300"
+          >
+            <button
+              class="faq-btn w-full p-6 text-left flex items-center justify-between gap-4"
+            >
+              <div class="flex items-center gap-3.5">
+                <svg
+                  class="w-5 h-5 text-amber-500 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <path d="M12 17h.01" />
+                </svg>
+                <span class="font-extrabold text-base md:text-lg text-white"
+                  >Do I need to be in peak shape to start training with
+                  Dawit?</span
+                >
+              </div>
+              <svg
+                class="faq-icon w-5 h-5 text-zinc-500"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <p
+                class="p-6 text-zinc-400 text-sm md:text-base leading-relaxed bg-zinc-950/40"
+              >
+                Absolutely not. We design custom progressions tailored
+                specifically to your current physical baseline, taking any
+                previous injuries or structural imbalances into careful
+                consideration.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div
+            class="bg-zinc-900/50 border border-zinc-800/80 rounded-2xl overflow-hidden transition-all duration-300"
+          >
+            <button
+              class="faq-btn w-full p-6 text-left flex items-center justify-between gap-4"
+            >
+              <div class="flex items-center gap-3.5">
+                <svg
+                  class="w-5 h-5 text-amber-500 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <path d="M12 17h.01" />
+                </svg>
+                <span class="font-extrabold text-base md:text-lg text-white"
+                  >How do I secure an introductory session?</span
+                >
+              </div>
+              <svg
+                class="faq-icon w-5 h-5 text-zinc-500"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <p
+                class="p-6 text-zinc-400 text-sm md:text-base leading-relaxed bg-zinc-950/40"
+              >
+                You can tap any call or message button directly from your phone
+                to connect with Dawit immediately via phone call or direct
+                messenger to schedule a strategy consult.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location / Direct CTA Section -->
+    <section
+      id="contact"
+      class="py-28 md:py-36 bg-zinc-900/60 border-t border-zinc-800"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-16 lg:gap-24"
+      >
+        <div class="flex flex-col justify-center space-y-8">
+          <div class="space-y-4">
+            <span
+              class="text-amber-500 font-bold tracking-widest uppercase text-sm block"
+              >Start Training Today</span
+            >
+            <h2
+              class="text-4xl md:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight leading-none"
+            >
+              Reach Out & Visit
+            </h2>
+            <p class="text-zinc-300 text-base md:text-lg leading-relaxed">
+              Connect directly on the phone line below, or drop by the premier
+              facility in Addis Ababa to kickstart your transformation strategy.
+            </p>
+          </div>
+
+          <div
+            class="space-y-5 bg-zinc-950 p-8 rounded-3xl border border-zinc-800"
+          >
+            <div class="flex items-start gap-4">
+              <div
+                class="bg-zinc-900 p-3.5 rounded-xl text-amber-500 shrink-0 border border-zinc-800"
+              >
+                <svg
+                  class="w-[22px] h-[22px]"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-white font-extrabold text-lg mb-1">
+                  Our Location
+                </h4>
+                <p class="text-zinc-400 font-medium">
+                  Haile Gebre Silase St, Addis Ababa, Ethiopia
+                </p>
+                <p
+                  class="text-zinc-500 text-xs font-semibold uppercase tracking-wider mt-1.5"
+                >
+                  Plus Code: 2Q7J+J7 Addis Ababa
+                </p>
+              </div>
+            </div>
+
+            <div class="h-px bg-zinc-900 my-1"></div>
+
+            <div class="flex items-start gap-4">
+              <div
+                class="bg-zinc-900 p-3.5 rounded-xl text-amber-500 shrink-0 border border-zinc-800"
+              >
+                <svg
+                  class="w-[22px] h-[22px]"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                  />
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-white font-extrabold text-lg mb-1">
+                  Direct Phone
+                </h4>
+                <a
+                  href="tel:0913585672"
+                  class="text-amber-500 hover:text-amber-400 font-extrabold text-xl transition-colors block mt-1"
+                >
+                  091 358 5672
+                </a>
+              </div>
+            </div>
+
+            <div class="h-px bg-zinc-900 my-1"></div>
+
+            <div class="flex items-start gap-4">
+              <div
+                class="bg-zinc-900 p-3.5 rounded-xl text-amber-500 shrink-0 border border-zinc-800"
+              >
+                <svg
+                  class="w-[22px] h-[22px]"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-white font-extrabold text-lg mb-1">
+                  Business Hours
+                </h4>
+                <p class="text-zinc-400 font-medium">
+                  Open 24 Hours / Flexible Schedules
+                </p>
+                <p
+                  class="text-zinc-500 text-xs font-semibold uppercase tracking-wider mt-1.5"
+                >
+                  Consult direct for custom 1-on-1 availability
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="relative h-[450px] lg:h-auto min-h-[450px] w-full rounded-3xl overflow-hidden shadow-2xl border border-zinc-800 group"
+        >
+          <div
+            class="absolute inset-0 bg-zinc-800 flex items-center justify-center"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2074&auto=format&fit=crop"
+              alt="Addis Ababa visual background"
+              class="w-full h-full object-cover opacity-55 group-hover:opacity-40 transition-opacity duration-700"
+            />
+            <div class="absolute inset-0 bg-zinc-950/50"></div>
+
+            <div
+              class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center max-w-xs text-center px-4"
+            >
+              <div
+                class="bg-amber-500 p-5 rounded-full shadow-2xl shadow-amber-500/40 mb-5 animate-bounce"
+              >
+                <svg
+                  class="w-9 h-9 text-zinc-950 stroke-[2.5]"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <h4 class="text-white font-black text-xl mb-1 uppercase">
+                ከFIT GYM LOCATION
+              </h4>
+              <p class="text-zinc-300 text-xs font-semibold mb-6">
+                Haile Gebre Silase St, Addis Ababa
+              </p>
+              <a
+                href="https://maps.google.com/?q=Haile+Gebre+Silase+St,+Addis+Ababa"
+                target="_blank"
+                rel="noreferrer"
+                class="bg-zinc-950 hover:bg-zinc-900 border border-zinc-800 text-white px-8 py-3.5 rounded-full font-extrabold text-sm uppercase tracking-wide hover:border-amber-500 transition-all shadow-xl shadow-black/80 flex items-center gap-2"
+              >
+                Directions on Google Map
+                <svg
+                  class="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Claim Consultation modal -->
+    <div
+      id="consult-modal-container"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 transition-all duration-300 opacity-0 pointer-events-none"
+    >
+      <!-- Backdrop overlay blur -->
+      <div
+        id="modal-backdrop"
+        onclick="resetModal()"
+        class="absolute inset-0 bg-black/85 backdrop-blur-sm transition-opacity duration-300"
+      ></div>
+
+      <!-- Modal content dialog -->
+      <div
+        class="bg-zinc-900 border border-zinc-800 max-w-lg w-full rounded-3xl p-6 md:p-10 shadow-2xl relative z-10 transition-all transform duration-300 overflow-y-auto max-h-[90vh]"
+      >
+        <button
+          onclick="resetModal()"
+          class="absolute top-6 right-6 w-9 h-9 rounded-full bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center transition-all"
+        >
+          <svg
+            class="w-[18px] h-[18px]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+
+        <!-- Form View -->
+        <div id="modal-form-view" class="block space-y-6">
+          <div class="space-y-2">
+            <div
+              class="inline-block bg-amber-500/10 border border-amber-500/30 text-amber-500 px-3 py-1 rounded-full font-bold text-xs uppercase tracking-widest"
+            >
+              100% Free Consultation
+            </div>
+            <h3 class="text-3xl font-black text-white uppercase tracking-tight">
+              Claim Your Session
+            </h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Fill in your details to set up your comprehensive goal assessment
+              with coach Dawit. We will coordinate directly with you.
+            </p>
+          </div>
+
+          <form id="consult-form" class="space-y-5">
+            <div class="space-y-1.5">
+              <label
+                for="name-input"
+                class="text-xs font-bold uppercase tracking-wider text-zinc-400"
+                >Your Full Name</label
+              >
+              <input
+                id="name-input"
+                type="text"
+                required
+                placeholder="e.g. Abebe Kebede"
+                class="w-full bg-zinc-950 border border-zinc-800 text-white px-4 py-3.5 rounded-xl font-medium focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 transition-all text-base"
+              />
+            </div>
+
+            <div class="space-y-1.5">
+              <label
+                for="phone-input"
+                class="text-xs font-bold uppercase tracking-wider text-zinc-400"
+                >Phone Number (Required)</label
+              >
+              <input
+                id="phone-input"
+                type="tel"
+                required
+                placeholder="e.g. 0911 223 344"
+                class="w-full bg-zinc-950 border border-zinc-800 text-white px-4 py-3.5 rounded-xl font-medium focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 transition-all text-base"
+              />
+            </div>
+
+            <div class="space-y-1.5">
+              <label
+                for="program-select"
+                class="text-xs font-bold uppercase tracking-wider text-zinc-400"
+                >Select Goal Track</label
+              >
+              <select
+                id="program-select"
+                class="w-full bg-zinc-950 border border-zinc-800 text-white px-4 py-3.5 rounded-xl font-semibold focus:border-amber-500 focus:outline-none transition-all text-base"
+              >
+                <option value="weight-loss">Fat Loss & Conditioning</option>
+                <option value="muscle-gain">
+                  Hypertrophy & Muscle Building
+                </option>
+                <option value="lifestyle">Functional Longevity Recovery</option>
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 py-4 rounded-xl font-black text-base uppercase tracking-wider transition-all hover:shadow-lg hover:shadow-amber-500/20 active:scale-95 flex items-center justify-center gap-2 mt-4"
+            >
+              Submit & Reserve Session
+              <svg
+                class="w-[18px] h-[18px]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Success View -->
+        <div id="modal-success-view" class="hidden text-center py-6 space-y-8">
+          <div class="flex justify-center">
+            <div
+              class="bg-amber-500/10 border border-amber-500/20 p-5 rounded-full text-amber-500 animate-pulse"
+            >
+              <svg
+                class="w-14 h-14 stroke-[2]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21.801 10A10 10 0 1 1 17 3.335" />
+                <path d="m9 11 3 3L22 4" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="text-3xl font-black text-white uppercase tracking-tight">
+              You are Registered!
+            </h3>
+            <p
+              class="text-zinc-300 text-sm md:text-base leading-relaxed max-w-sm mx-auto"
+            >
+              Hi
+              <span
+                id="success-name"
+                class="text-amber-500 font-extrabold"
+              ></span
+              >, your request for the
+              <span
+                id="success-program"
+                class="font-extrabold text-white uppercase"
+              ></span>
+              track has been prepared.
+            </p>
+          </div>
+
+          <div
+            class="bg-zinc-950 border border-zinc-800 p-5 rounded-2xl text-left space-y-3"
+          >
+            <p class="text-xs text-zinc-500 font-bold uppercase tracking-wider">
+              Direct Next Steps
+            </p>
+            <p class="text-zinc-300 text-sm leading-relaxed">
+              Call Dawit now to lock down your exact session slot, or send him a
+              quick direct SMS with your name:
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a
+              href="tel:0913585672"
+              class="flex-1 bg-amber-500 hover:bg-amber-400 text-zinc-950 py-3.5 rounded-xl font-black uppercase text-sm tracking-wider flex items-center justify-center gap-2 transition-all active:scale-95"
+            >
+              <svg
+                class="w-4 h-4 fill-current"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                />
+              </svg>
+              Call Dawit Now
+            </a>
+            <a
+              id="success-sms-btn"
+              href="#"
+              class="flex-1 bg-zinc-800 hover:bg-zinc-700 text-white py-3.5 rounded-xl font-bold uppercase text-sm tracking-wider flex items-center justify-center gap-2 transition-all active:scale-95"
+            >
+              <svg
+                class="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+              </svg>
+              Send Instant SMS
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-950 py-16 border-t border-zinc-900 relative z-10">
+      <div
+        class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row justify-between items-center gap-8"
+      >
+        <div class="flex items-center gap-3">
+          <div class="bg-amber-500 text-zinc-950 p-1.5 rounded-lg">
+            <svg
+              class="w-5 h-5 stroke-[2.5]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M14.4 14.4 9.6 9.6" />
+              <path
+                d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"
+              />
+              <path d="m21.5 21.5-1.4-1.4" />
+              <path d="M3.9 3.9 2.5 2.5" />
+              <path
+                d="M6.404 2.515a2 2 0 0 0-2.829 2.828l1.768 1.768a2 2 0 0 0 2.829 2.829L1.808 16.303a2 2 0 0 0-2.829-2.829l1.768-1.768a2 2 0 0 0-2.828-2.829z"
+              />
+            </svg>
+          </div>
+          <span
+            class="text-lg font-black tracking-tighter text-white uppercase"
+          >
+            DAWIT <span class="text-amber-500">ከFIT</span>
+          </span>
+        </div>
+
+        <p
+          id="copyright"
+          class="text-zinc-500 text-sm text-center md:text-left font-medium"
+        ></p>
+
+        <div class="flex gap-4">
+          <a
+            href="#"
+            aria-label="Instagram"
+            class="w-11 h-11 rounded-xl bg-zinc-900 border border-zinc-800/80 flex items-center justify-center text-zinc-400 hover:text-amber-500 hover:border-amber-500/40 hover:bg-zinc-900/40 transition-all"
+          >
+            <svg
+              class="w-5 h-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a
+            href="#"
+            aria-label="Facebook"
+            class="w-11 h-11 rounded-xl bg-zinc-900 border border-zinc-800/80 flex items-center justify-center text-zinc-400 hover:text-amber-500 hover:border-amber-500/40 hover:bg-zinc-900/40 transition-all"
+          >
+            <svg
+              class="w-5 h-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+              ></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // --- State Management ---
+      let currentGoal = "weight-loss";
+
+      // --- Data ---
+      const goalsData = {
+        "weight-loss": {
+          title: "Fat Loss & Conditioning",
+          desc: "Torch stubborn fat, build cardiovascular endurance, and sculpt lean muscle definition with high-intensity metabolic coaching.",
+          features: [
+            "Customized High-Intensity Interval Sessions",
+            "Daily Caloric & Meal Distribution Targets",
+            "Habit and Consistency Tracking Protocols",
+          ],
+        },
+        "muscle-gain": {
+          title: "Hypertrophy & Strength",
+          desc: "Focus on progressive overload, optimal lifting mechanics, and explosive strength conditioning to build clean, dense physical mass.",
+          features: [
+            "Strength Progression Metric Tracking",
+            "High-Protein Macro Coaching & Meal Setup",
+            "Joint Health and Core Safety Alignment",
+          ],
+        },
+        lifestyle: {
+          title: "Functional Longevity",
+          desc: "Reclaim pain-free joint movement, posture correction, robust athletic energy, and long-term habits for busy professional lives.",
+          features: [
+            "Mobility & Postural Restoration Drills",
+            "Stress Management & Sleep Optimizations",
+            "Time-Efficient 45-minute Full-Body Workouts",
+          ],
+        },
+      };
+
+      // --- Setup on Load ---
+      document.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("copyright").innerHTML =
+          `&copy; ${new Date().getFullYear()} Dawit Mekonnen / ከfit Personal Training. All rights reserved.`;
+        setActiveGoal("weight-loss"); // Init first goal
+        setupFaqs();
+      });
+
+      // --- Scroll logic for Navbar ---
+      window.addEventListener("scroll", () => {
+        const navbar = document.getElementById("navbar");
+        if (window.scrollY > 20) {
+          navbar.classList.add(
+            "bg-zinc-950/90",
+            "backdrop-blur-xl",
+            "border-b",
+            "border-zinc-900/80",
+            "shadow-2xl",
+          );
+          navbar.classList.remove("bg-transparent", "py-6");
+          navbar.classList.add("py-4");
+        } else {
+          navbar.classList.remove(
+            "bg-zinc-950/90",
+            "backdrop-blur-xl",
+            "border-b",
+            "border-zinc-900/80",
+            "shadow-2xl",
+            "py-4",
+          );
+          navbar.classList.add("bg-transparent", "py-6");
+        }
+      });
+
+      // --- Smooth Scrolling ---
+      function scrollToSection(id) {
+        closeMobileMenu();
+        const element = document.getElementById(id);
+        if (element) {
+          const offset = 80; // height of sticky nav
+          const bodyRect = document.body.getBoundingClientRect().top;
+          const elementRect = element.getBoundingClientRect().top;
+          const elementPosition = elementRect - bodyRect;
+          const offsetPosition = elementPosition - offset;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: "smooth",
+          });
+        }
+      }
+
+      // --- Mobile Menu ---
+      function openMobileMenu() {
+        const container = document.getElementById("mobile-drawer-container");
+        const drawer = document.getElementById("mobile-drawer");
+
+        container.classList.remove("opacity-0", "pointer-events-none");
+        container.classList.add("opacity-100", "pointer-events-auto");
+
+        drawer.classList.remove("translate-x-full");
+        drawer.classList.add("translate-x-0");
+
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeMobileMenu() {
+        const container = document.getElementById("mobile-drawer-container");
+        const drawer = document.getElementById("mobile-drawer");
+
+        container.classList.remove("opacity-100", "pointer-events-auto");
+        container.classList.add("opacity-0", "pointer-events-none");
+
+        drawer.classList.remove("translate-x-0");
+        drawer.classList.add("translate-x-full");
+
+        if (
+          !document
+            .getElementById("consult-modal-container")
+            .classList.contains("opacity-100")
+        ) {
+          document.body.style.overflow = "unset";
+        }
+      }
+
+      // --- Goal Selector ---
+      function setActiveGoal(goalId) {
+        currentGoal = goalId;
+        const goalBtnIds = ["weight-loss", "muscle-gain", "lifestyle"];
+
+        // Update UI buttons
+        goalBtnIds.forEach((id) => {
+          const btn = document.getElementById(`goal-btn-${id}`);
+          const icon = btn.querySelector(".goal-icon");
+
+          if (id === goalId) {
+            // Set Active
+            btn.classList.add(
+              "bg-amber-500",
+              "border-amber-500",
+              "text-zinc-950",
+              "shadow-xl",
+              "shadow-amber-500/10",
+            );
+            btn.classList.remove(
+              "bg-zinc-900",
+              "border-zinc-800",
+              "text-white",
+              "hover:border-zinc-700",
+            );
+            icon.classList.add("text-zinc-950");
+            icon.classList.remove("text-amber-500");
+          } else {
+            // Set Inactive
+            btn.classList.remove(
+              "bg-amber-500",
+              "border-amber-500",
+              "text-zinc-950",
+              "shadow-xl",
+              "shadow-amber-500/10",
+            );
+            btn.classList.add(
+              "bg-zinc-900",
+              "border-zinc-800",
+              "text-white",
+              "hover:border-zinc-700",
+            );
+            icon.classList.remove("text-zinc-950");
+            icon.classList.add("text-amber-500");
+          }
+        });
+
+        // Update details view
+        const data = goalsData[goalId];
+        document.getElementById("goal-title").innerText = data.title;
+        document.getElementById("goal-desc").innerText = data.desc;
+
+        const featuresList = document.getElementById("goal-features");
+        featuresList.innerHTML = "";
+        data.features.forEach((feature) => {
+          const li = document.createElement("li");
+          li.className = "flex items-center gap-3 text-zinc-400";
+          li.innerHTML = `
+                    <div class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></div>
+                    <span class="text-sm md:text-base font-semibold">${feature}</span>
+                `;
+          featuresList.appendChild(li);
+        });
+      }
+
+      // --- FAQs Logic ---
+      function setupFaqs() {
+        const faqBtns = document.querySelectorAll(".faq-btn");
+        faqBtns.forEach((btn, index) => {
+          btn.addEventListener("click", function () {
+            const content = this.nextElementSibling;
+            const icon = this.querySelector(".faq-icon");
+
+            // Toggle current
+            content.classList.toggle("open");
+            icon.classList.toggle("open");
+
+            // Close others
+            faqBtns.forEach((otherBtn, otherIndex) => {
+              if (index !== otherIndex) {
+                otherBtn.nextElementSibling.classList.remove("open");
+                otherBtn.querySelector(".faq-icon").classList.remove("open");
+              }
+            });
+          });
+        });
+      }
+
+      // --- Modal Logic ---
+      function openModal(programPref = "weight-loss") {
+        const container = document.getElementById("consult-modal-container");
+        container.classList.remove("opacity-0", "pointer-events-none");
+        container.classList.add("opacity-100", "pointer-events-auto");
+        document.body.style.overflow = "hidden";
+
+        // Set Select field based on where they clicked
+        document.getElementById("program-select").value = programPref;
+      }
+
+      function resetModal() {
+        const container = document.getElementById("consult-modal-container");
+        container.classList.remove("opacity-100", "pointer-events-auto");
+        container.classList.add("opacity-0", "pointer-events-none");
+
+        if (
+          !document
+            .getElementById("mobile-drawer-container")
+            .classList.contains("opacity-100")
+        ) {
+          document.body.style.overflow = "unset";
+        }
+
+        // Wait for fade out animation before resetting content
+        setTimeout(() => {
+          document.getElementById("modal-form-view").classList.remove("hidden");
+          document.getElementById("modal-form-view").classList.add("block");
+
+          document
+            .getElementById("modal-success-view")
+            .classList.remove("block");
+          document.getElementById("modal-success-view").classList.add("hidden");
+
+          document.getElementById("consult-form").reset();
+        }, 300);
+      }
+
+      // Handle Form Submission
+      document
+        .getElementById("consult-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("name-input").value;
+          const phone = document.getElementById("phone-input").value;
+          const program = document.getElementById("program-select").value;
+
+          if (name && phone) {
+            // Populate Success View
+            document.getElementById("success-name").innerText = name;
+            document.getElementById("success-program").innerText =
+              program.replace("-", " ");
+
+            // Update SMS Link
+            const smsBtn = document.getElementById("success-sms-btn");
+            const smsBody = `Hi Dawit, I am ${name}. I just claimed my consultation for ${program}!`;
+            smsBtn.href = `sms:0913585672?body=${encodeURIComponent(smsBody)}`;
+
+            // Switch Views
+            document
+              .getElementById("modal-form-view")
+              .classList.remove("block");
+            document.getElementById("modal-form-view").classList.add("hidden");
+
+            document
+              .getElementById("modal-success-view")
+              .classList.remove("hidden");
+            document
+              .getElementById("modal-success-view")
+              .classList.add("block");
+          }
+        });
+    </script>
+  </body>
+</html>
